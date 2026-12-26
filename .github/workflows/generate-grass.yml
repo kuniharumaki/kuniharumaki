@@ -60,11 +60,11 @@ jobs:
         run: |
           rm -rf /tmp/grass-output
           mkdir -p /tmp/grass-output
-          cp dist/grass-light.svg dist/grass-dark.svg /tmp/grass-output/
+          cp dist/grass-light.svg dist/grass-dark.svg dist/activity-light.svg dist/activity-dark.svg /tmp/grass-output/
           cd /tmp/grass-output
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add grass-light.svg grass-dark.svg
-          git commit -m "chore: update contribution grass SVGs"
+          git add grass-light.svg grass-dark.svg activity-light.svg activity-dark.svg
+          git commit -m "chore: update contribution grass & activity SVGs"
           git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output:output

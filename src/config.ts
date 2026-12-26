@@ -5,6 +5,7 @@ import type { PaletteName } from './palettes.js';
 export interface GrassConfig {
   username: string;
   title: string;
+  activityTitle: string;
   palette: PaletteName;
   outputDir: string;
   mock: boolean;
@@ -13,6 +14,7 @@ export interface GrassConfig {
 interface RawConfigFile {
   username?: string;
   title?: string;
+  activityTitle?: string;
   palette?: string;
   outputDir?: string;
 }
@@ -62,6 +64,12 @@ export function loadConfig(argv: string[] = process.argv.slice(2)): GrassConfig 
     fileConfig.title ||
     `${username}'s Grass`;
 
+  const activityTitle =
+    (cliArgs['activity-title'] as string | undefined) ||
+    process.env.GRASS_ACTIVITY_TITLE ||
+    fileConfig.activityTitle ||
+    'Weekly Activity';
+
   const palette = parsePalette(
     (cliArgs.palette as string | undefined) || process.env.GRASS_PALETTE || fileConfig.palette,
     'pop-green',
@@ -78,6 +86,7 @@ export function loadConfig(argv: string[] = process.argv.slice(2)): GrassConfig 
   return {
     username,
     title,
+    activityTitle,
     palette,
     outputDir,
     mock,

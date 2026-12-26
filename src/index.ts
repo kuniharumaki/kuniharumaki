@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { renderActivitySvg } from './activity-svg.js';
 import { loadConfig } from './config.js';
 import { fetchContributions, generateMockContributions } from './fetch.js';
 import { renderContributionSvg } from './svg.js';
@@ -18,28 +19,50 @@ async function main(): Promise<void> {
   const outDir = path.resolve(process.cwd(), config.outputDir);
   fs.mkdirSync(outDir, { recursive: true });
 
-  const lightSvg = renderContributionSvg(data, {
-    title: config.title,
-    palette: config.palette,
-    theme: 'light',
-  });
-  const darkSvg = renderContributionSvg(data, {
-    title: config.title,
-    palette: config.palette,
-    theme: 'dark',
-  });
-
-  const lightPath = path.join(outDir, 'grass-light.svg');
-  const darkPath = path.join(outDir, 'grass-dark.svg');
-
-  fs.writeFileSync(lightPath, lightSvg, 'utf8');
-  fs.writeFileSync(darkPath, darkSvg, 'utf8');
+  const outputs: Array<{ filename: string; content: string }> = [
+    {
+      filename: 'grass-light.svg',
+      content: renderContributionSvg(data, {
+        title: config.title,
+        palette: config.palette,
+        theme: 'light',
+      }),
+    },
+    {
+      filename: 'grass-dark.svg',
+      content: renderContributionSvg(data, {
+        title: config.title,
+        palette: config.palette,
+        theme: 'dark',
+      }),
+    },
+    {
+      filename: 'activity-light.svg',
+      content: renderActivitySvg(data, {
+        title: config.activityTitle,
+        palette: config.palette,
+        theme: 'light',
+      }),
+    },
+    {
+      filename: 'activity-dark.svg',
+      content: renderActivitySvg(data, {
+        title: config.activityTitle,
+        palette: config.palette,
+        theme: 'dark',
+      }),
+    },
+  ];
 
   console.log(
     `[pop-grass] Stats: total=${data.totalContributions}, currentStreak=${data.currentStreak}d, longestStreak=${data.longestStreak}d`,
   );
-  console.log(`[pop-grass] Wrote ${lightPath} (${(lightSvg.length / 1024).toFixed(1)} KB)`);
-  console.log(`[pop-grass] Wrote ${darkPath} (${(darkSvg.length / 1024).toFixed(1)} KB)`);
+
+  for (const out of outputs) {
+    const filePath = path.join(outDir, out.filename);
+    fs.writeFileSync(filePath, out.content, 'utf8');
+    console.log(`[pop-grass] Wrote ${filePath} (${(out.content.length / 1024).toFixed(1)} KB)`);
+  }
 }
 
 main().catch((error) => {
