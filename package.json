@@ -1,0 +1,21 @@
+{
+  "name": "kuniharumaki-pop-grass",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hand-drawn, pop-style GitHub contribution graph SVG generator",
+  "scripts": {
+    "build": "tsc",
+    "generate": "tsc && node build/index.js",
+    "generate:mock": "tsc && node build/index.js --mock",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/patrick-hand": "^5.2.5",
+    "roughjs": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

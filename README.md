@@ -1,0 +1,27 @@
+<div align="center">
+
+# Hi there, I'm kuniharumaki 👋
+
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="https://raw.githubusercontent.com/kuniharumaki/kuniharumaki/output/grass-dark.svg"
+  />
+  <source
+    media="(prefers-color-scheme: light)"
+    srcset="https://raw.githubusercontent.com/kuniharumaki/kuniharumaki/output/grass-light.svg"
+  />
+  <img
+    alt="kuniharumaki's hand-drawn contribution graph"
+    src="https://raw.githubusercontent.com/kuniharumaki/kuniharumaki/output/grass-light.svg"
+  />
+</picture>
+
+</div>
+
+<!--
+### Customization
+- Edit `grass.config.json` to change `title` or `palette` (`pop-green` | `candy` | `sunset`).
+- By default, GitHub Actions uses `GITHUB_TOKEN` (public contributions).
+- To include private contributions, add a Personal Access Token (`read:user` scope) as the repository secret `CONTRIB_TOKEN`.
+-->
