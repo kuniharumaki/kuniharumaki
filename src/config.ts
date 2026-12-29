@@ -6,6 +6,8 @@ export interface GrassConfig {
   username: string;
   title: string;
   activityTitle: string;
+  languagesTitle: string;
+  monthlyTitle: string;
   palette: PaletteName;
   outputDir: string;
   mock: boolean;
@@ -15,6 +17,8 @@ interface RawConfigFile {
   username?: string;
   title?: string;
   activityTitle?: string;
+  languagesTitle?: string;
+  monthlyTitle?: string;
   palette?: string;
   outputDir?: string;
 }
@@ -70,6 +74,18 @@ export function loadConfig(argv: string[] = process.argv.slice(2)): GrassConfig 
     fileConfig.activityTitle ||
     'Weekly Activity';
 
+  const languagesTitle =
+    (cliArgs['languages-title'] as string | undefined) ||
+    process.env.GRASS_LANGUAGES_TITLE ||
+    fileConfig.languagesTitle ||
+    'Languages (by repo bytes)';
+
+  const monthlyTitle =
+    (cliArgs['monthly-title'] as string | undefined) ||
+    process.env.GRASS_MONTHLY_TITLE ||
+    fileConfig.monthlyTitle ||
+    'Monthly Contributions';
+
   const palette = parsePalette(
     (cliArgs.palette as string | undefined) || process.env.GRASS_PALETTE || fileConfig.palette,
     'pop-green',
@@ -87,6 +103,8 @@ export function loadConfig(argv: string[] = process.argv.slice(2)): GrassConfig 
     username,
     title,
     activityTitle,
+    languagesTitle,
+    monthlyTitle,
     palette,
     outputDir,
     mock,

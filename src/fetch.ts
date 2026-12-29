@@ -13,12 +13,19 @@ export interface ContributionWeek {
   days: ContributionDay[];
 }
 
+export interface LanguageStat {
+  name: string;
+  size: number;
+  color: string;
+}
+
 export interface ContributionData {
   username: string;
   totalContributions: number;
   currentStreak: number;
   longestStreak: number;
   weeks: ContributionWeek[];
+  languages: LanguageStat[];
   generatedAt: string;
 }
 
@@ -34,6 +41,14 @@ interface GraphQLContributionDay {
     | 'FOURTH_QUARTILE';
 }
 
+interface GraphQLLanguageEdge {
+  size: number;
+  node: {
+    name: string;
+    color: string | null;
+  };
+}
+
 interface GraphQLResponse {
   data?: {
     user?: {
@@ -44,6 +59,13 @@ interface GraphQLResponse {
             contributionDays: GraphQLContributionDay[];
           }>;
         };
+      };
+      repositories?: {
+        nodes?: Array<{
+          languages?: {
+            edges?: GraphQLLanguageEdge[];
+          };
+        }>;
       };
     };
   };
@@ -62,6 +84,19 @@ query($login: String!) {
             contributionCount
             weekday
             contributionLevel
+          }
+        }
+      }
+    }
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: { field: UPDATED_AT, direction: DESC }) {
+      nodes {
+        languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+          edges {
+            size
+            node {
+              name
+              color
+            }
           }
         }
       }
@@ -120,6 +155,32 @@ export function calculateStreaks(days: ContributionDay[]): {
   }
 
   return { currentStreak, longestStreak };
+}
+
+function aggregateLanguages(
+  nodes: Array<{ languages?: { edges?: GraphQLLanguageEdge[] } }> | undefined,
+): LanguageStat[] {
+  if (!nodes || nodes.length === 0) return [];
+
+  const map = new Map<string, LanguageStat>();
+  for (const repo of nodes) {
+    const edges = repo.languages?.edges ?? [];
+    for (const edge of edges) {
+      if (!edge.node?.name || edge.size <= 0) continue;
+      const existing = map.get(edge.node.name);
+      if (existing) {
+        existing.size += edge.size;
+      } else {
+        map.set(edge.node.name, {
+          name: edge.node.name,
+          size: edge.size,
+          color: edge.node.color || '#9EA6B2',
+        });
+      }
+    }
+  }
+
+  return [...map.values()].sort((a, b) => b.size - a.size);
 }
 
 async function queryGitHubGraphQL(username: string): Promise<GraphQLResponse> {
@@ -186,6 +247,7 @@ export async function fetchContributions(username: string): Promise<Contribution
 
   const flatDays = weeks.flatMap((w) => w.days);
   const { currentStreak, longestStreak } = calculateStreaks(flatDays);
+  const languages = aggregateLanguages(result.data?.user?.repositories?.nodes);
 
   return {
     username,
@@ -193,6 +255,7 @@ export async function fetchContributions(username: string): Promise<Contribution
     currentStreak,
     longestStreak,
     weeks,
+    languages,
     generatedAt: new Date().toISOString(),
   };
 }
@@ -257,6 +320,14 @@ export function generateMockContributions(username: string): ContributionData {
     currentStreak,
     longestStreak,
     weeks,
+    languages: [
+      { name: 'C++', size: 364124, color: '#f34b7d' },
+      { name: 'Python', size: 114717, color: '#3572A5' },
+      { name: 'TypeScript', size: 46741, color: '#3178c6' },
+      { name: 'JavaScript', size: 32524, color: '#f1e05a' },
+      { name: 'C', size: 23052, color: '#555555' },
+      { name: 'HTML', size: 15734, color: '#e34c26' },
+    ],
     generatedAt: new Date().toISOString(),
   };
 }

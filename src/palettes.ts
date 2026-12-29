@@ -17,6 +17,7 @@ export interface ThemePalette {
   mutedInk: string;
   accent: string;
   badgeFills: [string, string, string];
+  donutColors: string[];
   levels: Record<ContributionLevel, LevelStyle>;
 }
 
@@ -30,6 +31,7 @@ export const PALETTES: Record<PaletteName, Record<ThemeMode, ThemePalette>> = {
       mutedInk: '#6D6875',
       accent: '#7BE37E',
       badgeFills: ['#E3F9D7', '#FFF0B8', '#DFF4FF'],
+      donutColors: ['#f34b7d', '#4C8EDA', '#3CC96E', '#FFD24C', '#9E85FF', '#9EA6B2'],
       levels: {
         0: { fill: '#F4EFE4', hachure: '#EAE3D4', stroke: '#D7CEBE' },
         1: { fill: '#D4F9B8', hachure: '#B5EE8C', stroke: '#5AA84F' },
@@ -46,6 +48,7 @@ export const PALETTES: Record<PaletteName, Record<ThemeMode, ThemePalette>> = {
       mutedInk: '#A39EB0',
       accent: '#4CD476',
       badgeFills: ['#243A2E', '#3A3422', '#233544'],
+      donutColors: ['#FF6B95', '#6AAEFF', '#52E082', '#FFE066', '#B59EFF', '#A39EB0'],
       levels: {
         0: { fill: '#262936', hachure: '#2D3140', stroke: '#3C4054' },
         1: { fill: '#295938', hachure: '#357348', stroke: '#59B06E' },
@@ -64,6 +67,7 @@ export const PALETTES: Record<PaletteName, Record<ThemeMode, ThemePalette>> = {
       mutedInk: '#746B80',
       accent: '#FF9EBB',
       badgeFills: ['#FFF2B2', '#FFD9E6', '#D4F5FF'],
+      donutColors: ['#FF7EA7', '#FFD645', '#42D0EB', '#AE8AFF', '#6EE7B7', '#A59CB0'],
       levels: {
         0: { fill: '#F6F0EC', hachure: '#ECE3DC', stroke: '#DCD1C9' },
         1: { fill: '#FFE87A', hachure: '#FFD645', stroke: '#C99316' },
@@ -80,6 +84,7 @@ export const PALETTES: Record<PaletteName, Record<ThemeMode, ThemePalette>> = {
       mutedInk: '#A9A0B8',
       accent: '#FF85B3',
       badgeFills: ['#3A3420', '#3D2434', '#203642'],
+      donutColors: ['#FF8EB7', '#F5D669', '#6BDBF5', '#BC9EFF', '#7CE6B8', '#A9A0B8'],
       levels: {
         0: { fill: '#282638', hachure: '#302D42', stroke: '#413E59' },
         1: { fill: '#E6C245', hachure: '#F5D669', stroke: '#FFF0A6' },
@@ -98,6 +103,7 @@ export const PALETTES: Record<PaletteName, Record<ThemeMode, ThemePalette>> = {
       mutedInk: '#786864',
       accent: '#FFB36B',
       badgeFills: ['#FFF0BA', '#FFE0C4', '#FFD6DF'],
+      donutColors: ['#FF786E', '#FFB570', '#FFE48C', '#CC4B7D', '#6BAED6', '#A89B96'],
       levels: {
         0: { fill: '#F6EFE6', hachure: '#EDE3D5', stroke: '#DCD0C1' },
         1: { fill: '#FFE48C', hachure: '#FFD257', stroke: '#CC921D' },
@@ -114,6 +120,7 @@ export const PALETTES: Record<PaletteName, Record<ThemeMode, ThemePalette>> = {
       mutedInk: '#AD9EA8',
       accent: '#FF9852',
       badgeFills: ['#3B3320', '#3E2B20', '#3D2230'],
+      donutColors: ['#FF7E78', '#FFA361', '#F2CC68', '#F071A8', '#7CC2EB', '#AD9EA8'],
       levels: {
         0: { fill: '#2A2530', hachure: '#322C3A', stroke: '#443D4F' },
         1: { fill: '#E0B648', hachure: '#F2CC68', stroke: '#FFE9A8' },

@@ -12,10 +12,23 @@
   },
   "dependencies": {
     "@fontsource/patrick-hand": "^5.2.5",
+    "jsdom": "^31.3.0",
+    "rough-viz": "^2.0.5",
     "roughjs": "^4.6.6"
   },
   "devDependencies": {
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^22.15.0",
     "typescript": "^5.8.3"
-  }
+  },
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kuniharumaki/kuniharumaki.git"
+  },
+  "keywords": [],
+  "bugs": {
+    "url": "https://github.com/kuniharumaki/kuniharumaki/issues"
+  },
+  "homepage": "https://github.com/kuniharumaki/kuniharumaki#readme"
 }

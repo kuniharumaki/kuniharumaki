@@ -2,6 +2,8 @@
   "username": "kuniharumaki",
   "title": "kuniharumaki's Grass",
   "activityTitle": "Weekly Activity",
+  "languagesTitle": "Languages (by repo bytes)",
+  "monthlyTitle": "Monthly Contributions",
   "palette": "pop-green",
   "outputDir": "dist"
 }
